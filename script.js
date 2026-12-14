@@ -361,61 +361,54 @@ $('.monti').style.backgroundImage = svg(1600, 280,
 $('.primo-piano').style.backgroundImage = svg(800, 46,
   `<path fill='#f3f8ff' d='M0 18q100-18 200-4t210 0 200 6 190-2V46H0Z'/>`);
 
-// livrea InterCity: tetto e sottocassa ardesia, fasce bianche e blu con tagli in diagonale
-const BLU = '#1186e0', BIANCO = '#eef1f6', ARDESIA = '#3a4a68', VETRO = '#16243d';
+// livrea InterCity: disegno originale del treno, grafica geometrica ripresa dalle foto di riferimento
+const BLU = '#1186e0', BIANCO = '#eaf1fa', NAVY = '#2b5290', NAVY2 = '#1f3d6e', ROYAL = '#2557a8', VETRO = '#1b2b47';
 const logo = (x, y, dim) =>
   `<text x='${x}' y='${y}' text-anchor='middle' font-family='Poppins,sans-serif' font-weight='500' font-size='${dim}' fill='#fff'>inter<tspan font-size='${dim * 1.3}' font-weight='400'>C</tspan>ity</text>`;
 const ruote = xs => xs.map(x => `<circle cx='${x}' cy='120' r='11' fill='#0b1730'/><circle cx='${x}' cy='120' r='4' fill='#7389ad'/>`).join('');
 
-// carrozza: le fasce proseguono alle stesse altezze della locomotiva (blu 57-78, sottocassa da 93)
+// carrozze: corpo blu, filo bianco che si allarga sotto il tetto e fascia bianca sotto i finestrini
 function carrozza(x) {
   let s = `<g transform='translate(${x} 0)'>
-    <rect x='340' y='42' width='8' height='64' fill='#1d2c4c'/>
-    <rect y='28' width='340' height='84' rx='8' fill='${BIANCO}'/>
-    <path d='M0 42v-6q0-8 8-8h324q8 0 8 8v6Z' fill='#6f809f'/>
-    <path d='M8 33h324M4 37.5h332' stroke='#8e9db8' stroke-width='1'/>
-
-    <path d='M0 57H46L58 42H200l14 15H340v21H0Z' fill='${BLU}'/>
-    <path d='M298 57l-10-15h14l10 15Z' fill='${BLU}'/>
-    <path d='M146 77H256l-12 17H158Z' fill='${BLU}'/>
-    <path d='M64 82h70l9 12H73Z' fill='#fff'/>
-    <path d='M0 94H36l8 6H296l8-6h36v11q0 7-7 7H7q-7 0-7-7Z' fill='${ARDESIA}'/>`;
-  for (const porta of [9, 311]) s += `<rect x='${porta}' y='44' width='20' height='52' rx='3' fill='${BLU}' stroke='#fff' stroke-width='1.5'/><rect x='${porta + 5}' y='49' width='10' height='20' rx='3' fill='#ffd98a' stroke='#12284d' stroke-width='1.5'/>`;
-  for (let i = 0; i < 13; i++) {
-    const f = 41 + i * 20;
-    s += `<rect x='${f}' y='45' width='13' height='21' rx='2.5' fill='#ffd98a' stroke='#12284d' stroke-width='2'/><path d='M${f} 51h13' stroke='#12284d' stroke-width='1.2'/>`;
-  }
-  return s + logo(201, 90, 16) + ruote([44, 72, 268, 296]) + `</g>`;
+    <rect x='340' y='40' width='8' height='66' fill='#1d2c4c'/>
+    <rect y='26' width='340' height='86' rx='7' fill='${BLU}'/>
+    <path d='M0 38v-5q0-7 7-7h326q7 0 7 7v5Z' fill='#56688a'/>
+    <path d='M340 38V49H96Z' fill='${BIANCO}'/>
+    <path d='M0 88H112L136 78H340V94H0Z' fill='${BIANCO}'/>
+    <path d='M0 94H340v11q0 7-7 7H7q-7 0-7-7Z' fill='#1d2c4c'/>
+    <rect x='9' y='44' width='22' height='50' rx='3' fill='#0f6fc0' stroke='#fff' stroke-width='1.6'/><rect x='14' y='49' width='12' height='19' rx='3' fill='#ffd98a'/>`;
+  for (let i = 0; i < 13; i++) s += `<rect x='${42 + i * 22}' y='52' width='14' height='16' rx='3' fill='#ffd98a' stroke='#12284d' stroke-width='2'/>`;
+  return s + logo(72, 84, 14) + ruote([44, 72, 268, 296]) + `</g>`;
 }
 
-// locomotiva dal muso aerodinamico: naso bianco, fianchi blu, filo bianco sul sottocassa
+// locomotiva: sagoma originale, fianco con le fasce e le forme a diagonale della foto
 function locomotiva(x) {
   return `<g transform='translate(${x} 0)'>
-    <path d='M250 26l8-6h56l8 6M262 20l24-5 24 5' fill='none' stroke='#d8392f' stroke-width='3' stroke-linejoin='round'/>
-    <path d='M58 26l30-9-22-8M52 9h32' fill='none' stroke='#d8392f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/>
-    <rect x='110' y='108' width='120' height='12' rx='3' fill='#27354f'/>
+    <path d='M120 26 142 8l22 12M142 8l-8-5h26' fill='none' stroke='#34496b' stroke-width='2.5'/>
+    <path d='M0 31q0-7 7-7h283q24 0 44 12l74 38q28 15 31 26 2 12-14 12H7q-7 0-7-7Z' fill='${BLU}'/>
+    <path d='M0 31q0-7 7-7h283q24 0 44 12l12 6H0Z' fill='${NAVY2}'/>
+    <path d='M0 42H272V66H0Z' fill='${NAVY}'/>
+    <path d='M0 56 40 50 90 48 75 66H0Z' fill='${BIANCO}'/>
+    <path d='M75 66 90 48H146L162 66Z' fill='${BLU}'/>
+    <path d='M151 54H246V66H162Z' fill='${ROYAL}'/>
+    <path d='M0 87H274V98H0Z' fill='${BIANCO}'/>
+    <path d='M0 98h437v3H0Z' fill='#fff'/>
+    <path d='M242 87 218 100H142L115 87Z' fill='${BLU}'/>
+    <path d='M115 87H242L233 97H124Z' fill='${ROYAL}'/>
 
-    <path d='M2 34Q2 26 12 26H296C352 26 410 38 434 62Q442 72 442 86V100Q442 112 432 112H8Q2 112 2 104Z' fill='${BLU}'/>
-    <path d='M2 34Q2 26 12 26H296C352 26 410 38 434 62L429 64C402 47 350 39 296 39H2Z' fill='${ARDESIA}'/>
+    <path d='M290 40 334 36l74 38q12 6 20 12H351Z' fill='#fff'/>
+    <path d='M274 40h16l78 58h-16Z' fill='#e9eef5'/>
+    <path d='M302 31q16-1 32 8l44 23q4 4-2 5l-42-4q-8-1-14-8Z' fill='${VETRO}' stroke='#34496b' stroke-width='4' stroke-linejoin='round'/>
+    <path d='M340 46 356 62' stroke='#8fa9c9' stroke-width='2'/>
+    <path d='M0 101h438q-1 11-15 11H7q-7 0-7-7Z' fill='#1d2c4c'/>
 
-    <path d='M324 39H394L430 58Q442 68 442 76V81H398Z' fill='${BIANCO}'/>
-    <path d='M76 39 38 40 14 55H60Z' fill='${BIANCO}'/>
-    <path d='M92 70H52L46 80H86Z' fill='#dde5f0'/>
-
-    <path d='M2 94H368Q412 94 442 101V104Q442 112 432 112H8Q2 112 2 104Z' fill='${ARDESIA}'/>
-    <path d='M2 94H368Q412 94 442 101' fill='none' stroke='#fff' stroke-width='2.4'/>
-    <path d='M118 100h22M118 104h22M118 108h22M150 100h22M150 104h22M150 108h22' stroke='#52638a' stroke-width='1.4'/>
-
-    <rect x='300' y='42' width='20' height='50' rx='3' fill='none' stroke='#0c6cba' stroke-width='1.4'/>
-    <path d='M305 60h8' stroke='#0c6cba' stroke-width='1.6' stroke-linecap='round'/>
-    <path d='M312 31h13l7 18h-15Z' fill='${VETRO}' stroke='#52638a' stroke-width='1.5' stroke-linejoin='round'/>
-    <path d='M338 30H394Q416 38 430 61L364 58Z' fill='${VETRO}' stroke='#2b3a58' stroke-width='2' stroke-linejoin='round'/>
-    <path d='M372 30 384 59' stroke='#2b3a58' stroke-width='2'/>
-    <rect x='401' y='67' width='13' height='6' rx='3' fill='${VETRO}'/><rect x='420' y='69' width='15' height='6' rx='3' fill='${VETRO}'/>
-    <circle cx='428' cy='72' r='2.4' fill='#ffe9ae'/>
-    <text x='420' y='90' text-anchor='middle' font-family='Poppins,sans-serif' font-weight='500' font-size='14' fill='#fff'>i<tspan font-size='18'>C</tspan></text>
-
-    ${logo(150, 63, 18)}
+    <rect x='12' y='50' width='44' height='47' rx='3' fill='none' stroke='#0a6cba' stroke-width='1.5'/>
+    <rect x='19' y='53' width='10' height='24' rx='3' fill='${VETRO}'/>
+    <text x='259' y='81' text-anchor='middle' font-family='Poppins,sans-serif' font-style='italic' font-weight='500' fill='#fff'><tspan font-size='9' font-weight='600'>fs</tspan><tspan dx='2' font-size='5'>TRENITALIA</tspan></text>
+    ${logo(165, 89, 22)}
+    <ellipse cx='408' cy='80' rx='9' ry='4.5' fill='#1d2c4c' transform='rotate(28 408 80)'/>
+    <circle cx='409' cy='80' r='3' fill='#ffe9ae'/>
+    <text x='388' y='97' font-family='Poppins,sans-serif' font-weight='500' font-size='13' fill='#fff'>i<tspan font-size='16'>C</tspan></text>
     ${ruote([46, 82, 322, 358])}
   </g>`;
 }
