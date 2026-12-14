@@ -94,10 +94,9 @@ h1 { --k: 10.38; font-size: min(5.6rem, calc(100cqw / var(--k))); font-weight: 8
 .riga > span { display: block; white-space: nowrap; animation: sali 1.3s cubic-bezier(.2,.8,.2,1) both; }
 .riga + .riga > span { animation-delay: .2s; }
 @keyframes sali { from { transform: translateY(110%) rotate(3deg); } }
-.hero-testo p { margin: 1.6rem 0 2rem; font-size: 1.1rem; color: #dcebff; }
-/* la prima riga occupa la stessa larghezza del titolo (34,4 = larghezza della frase in em); il resto va a capo come prima */
-.hero-testo .apertura { display: block; font-size: max(1.1rem, calc(100cqw / 34.4)); }
-.hero-testo .resto { display: block; max-width: 30rem; }
+/* corpo del testo: la prima riga occupa la stessa larghezza del titolo (34,4 = larghezza della frase in em) */
+.hero-testo p { margin: 1.6rem 0 2rem; font-size: max(1.1rem, calc(100cqw / 34.4)); color: #dcebff; }
+.hero-testo .apertura, .hero-testo .resto { display: block; }
 .hero-busta { position: relative; z-index: 3; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; perspective: 1200px; }
 .hero-busta .palco { aspect-ratio: 1 / .92; width: min(100%, clamp(340px, (100svh - 370px) * 1.09, 540px)); margin: 0 auto; transition: transform .4s ease-out; }
 .suggerimento { text-align: center; font-size: .82rem; color: #cfe3ff; margin-top: .5rem; }
