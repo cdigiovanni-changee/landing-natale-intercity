@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C'è un biglietto per te | InterCity Natale</title>
+  <meta name="description" content="Manda i tuoi auguri a chi torna a casa in InterCity: li vedrà sugli schermi di bordo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="neve" aria-hidden="true"></canvas>
+
+  <header class="testata">
+    <a class="marchio" href="#inizio">inter<span>C</span>ity</a>
+    <nav>
+      <a href="#scrivi">Scrivi il biglietto</a>
+      <a href="#domande">Domande</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inizio">
+      <div class="ghirlanda" id="ghirlanda" aria-hidden="true"></div>
+
+      <div class="hero-testo">
+        <h1><span class="riga"><span>C'è un biglietto per te</span></span></h1>
+        <p>Qualcuno che conosci sta tornando a casa per Natale con InterCity? Mandagli un messaggio speciale: comparirà sugli schermi di bordo, mentre viaggia.</p>
+        <a class="btn btn-chiaro" href="#scrivi">Scrivi i tuoi auguri</a>
+      </div>
+
+      <div class="hero-busta">
+        <div class="palco" id="bustaHero"></div>
+        <p class="suggerimento">Tocca la busta per aprirla</p>
+      </div>
+
+      <div class="paesaggio" aria-hidden="true">
+        <div class="strato monti"></div>
+        <div class="strato paese"></div>
+        <div class="treno-wrap"><div class="treno" id="treno"></div></div>
+        <div class="binario"></div>
+        <div class="strato primo-piano"></div>
+      </div>
+    </section>
+
+    <!-- COMPOSITORE -->
+    <section class="scrivi" id="scrivi">
+      <div class="intestazione">
+        <h2>Scrivi il biglietto</h2>
+        <p>Quello che digiti compare subito sullo schermo del treno.</p>
+      </div>
+
+      <div class="banco">
+        <form id="modulo" novalidate>
+          <div class="coppia">
+            <label class="stretto">Saluto
+              <select id="saluto">
+                <option>Cara</option>
+                <option>Caro</option>
+                <option>Ciao</option>
+              </select>
+            </label>
+            <label>Nome di chi viaggia
+              <input id="destinatario" maxlength="18" placeholder="Marta" autocomplete="off" required>
+            </label>
+          </div>
+
+          <label>Il tuo nome
+            <input id="mittente" maxlength="18" placeholder="Luca" autocomplete="off" required>
+          </label>
+
+          <label>I tuoi auguri
+            <textarea id="messaggio" rows="3" maxlength="110" placeholder="Tanti auguri dal tuo fratellone! Ci vediamo per il pranzo di Natale!" required></textarea>
+            <span class="conta"><span id="conta">0</span> / 110</span>
+          </label>
+
+          <div class="idee" role="group" aria-label="Frasi pronte">
+            <button type="button">Ti aspettiamo a tavola, buon Natale!</button>
+            <button type="button">Buon viaggio, ci vediamo sotto l'albero!</button>
+            <button type="button">Auguri! Alla stazione ci sono io.</button>
+          </div>
+
+          <div class="coppia">
+            <label>Giorno del viaggio
+              <input id="data" type="date" min="2026-12-22" max="2026-12-25" required>
+              <small class="aiuto">Dal 22 al 25 dicembre</small>
+            </label>
+            <label>Numero del treno
+              <input id="numero" inputmode="numeric" maxlength="5" placeholder="511" autocomplete="off" required>
+            </label>
+          </div>
+
+          <p class="errore" id="errore" role="alert"></p>
+          <button class="btn btn-blu" type="submit">Spedisci il biglietto</button>
+        </form>
+
+        <div class="anteprima">
+          <div class="vagone">
+            <div class="vagone-foto">
+              <img src="assets/schermo-treno.jpg" alt="Schermo di bordo di un treno InterCity" width="928" height="522">
+              <div class="schermo"><div class="palco" id="bustaSchermo"></div></div>
+            </div>
+          </div>
+          <div class="comandi">
+            <div class="scene" role="group" aria-label="Scene dell'animazione">
+              <button type="button" data-scena="0">Fronte</button>
+              <button type="button" data-scena="1">Retro</button>
+              <button type="button" data-scena="3">Messaggio</button>
+            </div>
+            <button type="button" class="rivedi" id="rivedi">Riproduci l'animazione</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRANCOBOLLI -->
+    <section class="bacheca" aria-labelledby="titoloBacheca">
+      <h2 id="titoloBacheca">Biglietti in viaggio</h2>
+      <div class="nastro"><div class="nastro-giro" id="nastroA"></div></div>
+      <div class="nastro inverso"><div class="nastro-giro" id="nastroB"></div></div>
+    </section>
+
+    <!-- DOMANDE -->
+    <section class="domande" id="domande">
+      <h2>Prima di spedire</h2>
+      <details>
+        <summary>Quando comparirà il mio messaggio?</summary>
+        <p>Durante il viaggio del treno e del giorno che indichi, a rotazione con gli altri biglietti. Puoi scegliere un giorno dal 22 al 25 dicembre.</p>
+      </details>
+      <details>
+        <summary>Dove trovo il numero del treno?</summary>
+        <p>È sul biglietto di viaggio e sui tabelloni in stazione. Se non lo conosci, chiedilo con una scusa: la sorpresa resta salva.</p>
+      </details>
+      <details>
+        <summary>Chi può leggere il biglietto?</summary>
+        <p>Tutte le persone a bordo. Meglio usare solo il nome ed evitare cognomi, numeri di telefono o indirizzi.</p>
+      </details>
+    </section>
+
+    <section class="chiusura">
+      <h2>Natale parte dal binario</h2>
+      <a class="btn btn-chiaro" href="#scrivi">Scrivi i tuoi auguri</a>
+    </section>
+  </main>
+
+  <footer>
+    <span class="marchio">inter<span>C</span>ity</span>
+    <p>Bozza di progetto: nessun messaggio viene inviato o salvato.</p>
+  </footer>
+
+  <dialog id="spedito">
+    <h2>Il biglietto è partito</h2>
+    <p id="riepilogo"></p>
+    <p class="nota">Questa è una bozza: non è stato inviato nulla.</p>
+    <button class="btn btn-blu" type="button" id="chiudi">Scrivine un altro</button>
+  </dialog>
+
+  <button class="musica" id="musica" type="button" aria-pressed="false" aria-label="Accendi la musica">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/>
+      <path class="onde" d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/>
+      <path class="muta" d="m16 9.5 5 5m0-5-5 5"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+  <script src="musica.js"></script>
+</body>
+</html>
