@@ -7,7 +7,13 @@
   --luce: #ffcd68;
   --inchiostro: #0b2142;
   --f: "Poppins", system-ui, sans-serif;
-  --mano: "Chewy", "Poppins", cursive;
+  --mano: "Bright Holiday", "Poppins", sans-serif;
+}
+
+@font-face {
+  font-family: "Bright Holiday";
+  src: url("assets/bright-holiday.otf") format("opentype");
+  font-display: swap;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -162,7 +168,7 @@ h1 { --k: 10.38; font-size: min(5.6rem, calc(100cqw / var(--k))); font-weight: 8
 .lettera .testo { width: 100%; }
 .lettera p { font-size: var(--testo, 4.2cqw); line-height: 1.35; overflow-wrap: anywhere; }
 .lettera strong { font-weight: 700; }
-.lettera .firma { margin-top: 1.4cqw; font-size: 3cqw; }
+.lettera .firma { margin-top: 1.4cqw; font-family: var(--mano); font-size: 5cqw; }
 .lettera .marchio { position: absolute; top: 37cqw; font-size: 3.2cqw; }
 .agrifoglio { position: absolute; top: 1.6cqw; right: 1.8cqw; width: 6cqw; }
 .tasca { inset: 0; z-index: 3; border-radius: 1.4cqw; overflow: hidden; pointer-events: none; }
